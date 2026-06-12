@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arkham Asylum</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="status-bar">
+
+        <span id="usuarioLogado">
+            USUÁRIO: ---
+        </span>
+
+        <span id="perfilLogado">
+            PERFIL: ---
+        </span>
+
+        <div class="acoes-sistema">
+
+            <button
+                id="btnNovoPrisioneiro"
+                class="btn-sair"
+                style="display:none;">
+
+                NOVO PRISIONEIRO
+
+            </button>
+
+            <span>
+                STATUS: CONECTADO
+            </span>
+
+            <button
+                id="btnSair"
+                class="btn-sair">
+
+                SAIR
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <header>
+
+        <h1>ARKHAM ASYLUM</h1>
+
+        <p>BANCO DE DADOS DE PACIENTES CRIMINAIS</p>
+
+    </header>
+
+    <section class="pesquisa">
+
+        <input
+            id="campoPesquisa"
+            type="text"
+            placeholder="PESQUISAR PACIENTE">
+
+    </section>
+
+    <section class="estatisticas">
+
+        <div class="estatistica">
+
+            <span class="titulo">
+                PACIENTES INTERNADOS
+            </span>
+
+            <span id="totalInternados" class="numero">
+                0
+            </span>
+
+        </div>
+
+        <div class="estatistica">
+
+            <span class="titulo">
+                ALTA PERICULOSIDADE
+            </span>
+
+            <span id="totalPerigosos" class="numero">
+                0
+            </span>
+
+        </div>
+
+        <div class="estatistica">
+
+            <span class="titulo">
+                FUGITIVOS
+            </span>
+
+            <span id="totalFugitivos" class="numero">
+                0
+            </span>
+
+        </div>
+
+    </section>
+
+    <section
+        id="gridPrisioneiros"
+        class="grid-prisioneiros">
+
+    </section>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

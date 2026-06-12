@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Prisioneiro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/cadastro-prisioneiro.css">
+
+</head>
+
+<body>
+
+    <div class="topo">
+
+        <a href="dashboard.html" class="btn-voltar">
+            ← VOLTAR
+        </a>
+
+    </div>
+
+    <header>
+
+        <h1>ARKHAM ASYLUM</h1>
+
+        <p id="tituloFormulario">
+            REGISTRO DE NOVO PACIENTE
+        </p>
+
+    </header>
+
+    <form id="formPrisioneiro" class="painel">
+
+        <div class="secao">
+
+            <h2>DADOS BÁSICOS</h2>
+
+            <div class="grid-2">
+
+                <input
+                    id="nomeReal"
+                    placeholder="NOME REAL"
+                    required>
+
+                <input
+                    id="vulgo"
+                    placeholder="VULGO"
+                    required>
+
+                <input
+                    id="idade"
+                    type="number"
+                    placeholder="IDADE"
+                    required>
+
+                <input
+                    id="cela"
+                    placeholder="CELA"
+                    required>
+
+                <input
+                    id="altura"
+                    placeholder="ALTURA"
+                    required>
+
+                <input
+                    id="peso"
+                    placeholder="PESO"
+                    required>
+
+                <input
+                    id="origem"
+                    placeholder="ORIGEM"
+                    required>
+
+                <input
+                    id="foto"
+                    placeholder="FOTO (ex: coringa.jpg)"
+                    required>
+
+            </div>
+
+        </div>
+
+        <div class="secao">
+
+            <h2>CLASSIFICAÇÃO</h2>
+
+            <div class="grid-2">
+
+                <select id="nivelPericulosidade">
+
+                    <option value="BAIXO">BAIXO</option>
+
+                    <option value="MEDIO">MEDIO</option>
+
+                    <option value="ALTO">ALTO</option>
+
+                    <option value="EXTREMO">EXTREMO</option>
+
+                </select>
+
+                <select id="status">
+
+                    <option value="INTERNADO">INTERNADO</option>
+
+                    <option value="ALTA">ALTA</option>
+
+                    <option value="FUGIU">FUGIU</option>
+
+                    <option value="TRANSFERIDO">TRANSFERIDO</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="secao">
+
+            <h2>PERFIL PSICOLÓGICO</h2>
+
+            <div class="grid-2">
+
+                <input
+                    id="inteligencia"
+                    type="number"
+                    placeholder="INTELIGÊNCIA">
+
+                <input
+                    id="agressividade"
+                    type="number"
+                    placeholder="AGRESSIVIDADE">
+
+                <input
+                    id="manipulacao"
+                    type="number"
+                    placeholder="MANIPULAÇÃO">
+
+                <input
+                    id="narcisismo"
+                    type="number"
+                    placeholder="NARCISISMO">
+
+                <input
+                    id="obsessao"
+                    type="number"
+                    placeholder="OBSESSÃO">
+
+            </div>
+
+        </div>
+
+        <div class="secao">
+
+            <h2>HISTÓRICO</h2>
+
+            <textarea
+                id="historia"
+                rows="10"
+                placeholder="DESCREVA O HISTÓRICO DO PACIENTE"></textarea>
+
+        </div>
+
+        <button
+            id="btnSalvar"
+            type="submit"
+            class="btn-salvar">
+
+            REGISTRAR PACIENTE
+
+        </button>
+
+    </form>
+
+    <script src="js/cadastro-prisioneiro.js"></script>
+
+</body>
+
+</html>

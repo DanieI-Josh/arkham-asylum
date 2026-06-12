@@ -1,0 +1,344 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --verde:#51c57c;
+
+    --preto:#000000;
+
+}
+
+body{
+
+    background:var(--preto);
+
+    color:var(--verde);
+
+    font-family:"Intel One Mono", monospace;
+
+    min-height:100vh;
+
+    padding:30px 60px;
+}
+
+/* =========================
+   VOLTAR
+========================= */
+
+.voltar{
+
+    display:inline-block;
+
+    color:var(--verde);
+
+    text-decoration:none;
+
+    margin-bottom:30px;
+
+    letter-spacing:3px;
+}
+
+.voltar:hover{
+
+    opacity:.8;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+    border-bottom:1px solid var(--verde);
+
+    padding-bottom:25px;
+}
+
+header h1{
+
+    font-size:4rem;
+
+    font-weight:400;
+
+    letter-spacing:14px;
+
+    margin-bottom:12px;
+}
+
+header p{
+
+    letter-spacing:5px;
+
+    font-size:.9rem;
+}
+
+/* =========================
+   PERFIL
+========================= */
+
+.perfil{
+
+    display:grid;
+
+    grid-template-columns:350px 1fr;
+
+    gap:30px;
+
+    margin-bottom:40px;
+}
+
+.foto{
+
+    border:1px solid var(--verde);
+
+    position:relative;
+}
+
+.foto::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:8px;
+    left:8px;
+
+    width:15px;
+    height:15px;
+
+    border-top:1px solid var(--verde);
+    border-left:1px solid var(--verde);
+}
+
+.foto::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:8px;
+    right:8px;
+
+    width:15px;
+    height:15px;
+
+    border-bottom:1px solid var(--verde);
+    border-right:1px solid var(--verde);
+}
+
+.foto img{
+
+    width:100%;
+
+    height:500px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+.dados{
+
+    border:1px solid var(--verde);
+
+    padding:30px;
+
+    position:relative;
+}
+
+.dados::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:8px;
+    left:8px;
+
+    width:15px;
+    height:15px;
+
+    border-top:1px solid var(--verde);
+    border-left:1px solid var(--verde);
+}
+
+.dados::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:8px;
+    right:8px;
+
+    width:15px;
+    height:15px;
+
+    border-bottom:1px solid var(--verde);
+    border-right:1px solid var(--verde);
+}
+
+.campo{
+
+    margin-bottom:30px;
+}
+
+.campo:last-child{
+
+    margin-bottom:0;
+}
+
+.campo span{
+
+    display:block;
+
+    font-size:.8rem;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+
+    opacity:.8;
+}
+
+.campo strong{
+
+    font-size:1.5rem;
+
+    font-weight:400;
+}
+
+/* =========================
+   ABAS
+========================= */
+
+.abas{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:30px;
+}
+
+.aba{
+
+    background:black;
+
+    color:var(--verde);
+
+    border:1px solid var(--verde);
+
+    padding:15px 25px;
+
+    cursor:pointer;
+
+    font-family:"Intel One Mono", monospace;
+
+    letter-spacing:3px;
+
+    transition:.15s;
+}
+
+.aba:hover{
+
+    background:#051108;
+}
+
+.aba.ativa{
+
+    background:#051108;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.conteudo{
+
+    border:1px solid var(--verde);
+
+    padding:30px;
+
+    position:relative;
+}
+
+.conteudo::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:8px;
+    left:8px;
+
+    width:15px;
+    height:15px;
+
+    border-top:1px solid var(--verde);
+    border-left:1px solid var(--verde);
+}
+
+.conteudo::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:8px;
+    right:8px;
+
+    width:15px;
+    height:15px;
+
+    border-bottom:1px solid var(--verde);
+    border-right:1px solid var(--verde);
+}
+
+.bloco p{
+
+    margin-bottom:20px;
+
+    letter-spacing:2px;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media(max-width:900px){
+
+    body{
+
+        padding:20px;
+    }
+
+    .perfil{
+
+        grid-template-columns:1fr;
+    }
+
+    .foto-fake{
+
+        height:350px;
+    }
+
+    header h1{
+
+        font-size:2.5rem;
+    }
+
+    .abas{
+
+        flex-direction:column;
+    }
+}

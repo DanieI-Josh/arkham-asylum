@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prontuário do Paciente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/prisioneiro.css">
+
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="voltar">
+        ← VOLTAR AO BANCO DE DADOS
+    </a>
+
+    <header>
+
+        <h1>ARKHAM ASYLUM</h1>
+
+        <p>PRONTUÁRIO DO PACIENTE</p>
+
+        <p id="numeroProntuario">
+            PACIENTE #0001
+        </p>
+
+    </header>
+
+    <section class="perfil">
+
+        <div class="foto">
+
+            <img
+                id="fotoPaciente"
+                src=""
+                alt="Paciente">
+
+        </div>
+
+        <div class="dados">
+
+            <div class="campo">
+
+                <span>NOME REAL</span>
+
+                <strong id="nomeReal">
+                    Jack Napier
+                </strong>
+
+            </div>
+
+            <div class="campo">
+
+                <span>VULGO</span>
+
+                <strong id="vulgo">
+                    Coringa
+                </strong>
+
+            </div>
+
+            <div class="campo">
+
+                <span>STATUS</span>
+
+                <strong id="status">
+                    Internado
+                </strong>
+
+            </div>
+
+            <div class="campo">
+
+                <span>PERICULOSIDADE</span>
+
+                <strong id="periculosidade">
+                    Extrema
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="abas">
+
+        <button id="btnFatos" class="aba ativa">
+            FATOS
+        </button>
+
+        <button id="btnAtributos" class="aba">
+            ATRIBUTOS
+        </button>
+
+        <button id="btnHistoria" class="aba">
+            HISTÓRIA
+        </button>
+
+        <button id="btnEditar" class="aba">
+            EDITAR
+        </button>
+
+        <button
+            id="btnExcluir"
+            class="aba"
+            style="display:none;">
+
+            EXCLUIR
+
+        </button>
+
+    </section>
+
+    <section class="conteudo">
+
+        <div id="conteudoAbas" class="bloco">
+
+        </div>
+
+    </section>
+
+    <script src="js/prisioneiro.js"></script>
+
+</body>
+
+</html>
