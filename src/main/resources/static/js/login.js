@@ -34,12 +34,20 @@ document
 
         }
 
-        const usuario =
+        const dados =
             await resposta.json();
 
         localStorage.setItem(
             "token",
-            usuario.token
+            dados.token
+        );
+
+        localStorage.setItem(
+            "usuarioLogado",
+            JSON.stringify({
+                login: dados.login,
+                perfil: dados.perfil
+            })
         );
 
         window.location.href =

@@ -1,3 +1,13 @@
+const token =
+    localStorage.getItem("token");
+
+if(!token){
+
+    window.location.href =
+        "login.html";
+
+}
+
 const parametros =
     new URLSearchParams(window.location.search);
 
@@ -14,61 +24,68 @@ if(id){
         .textContent =
         "SALVAR ALTERAÇÕES";
 
-    fetch("/prisioneiros/" + id)
+    fetch("/prisioneiros/" + id, {
 
-        .then(resposta => resposta.json())
+        headers: {
+            "Authorization":
+                "Bearer " + token
+        }
 
-        .then(prisioneiro => {
+    })
 
-            document.getElementById("nomeReal").value =
-                prisioneiro.nomeReal;
+    .then(resposta => resposta.json())
 
-            document.getElementById("vulgo").value =
-                prisioneiro.vulgo;
+    .then(prisioneiro => {
 
-            document.getElementById("foto").value =
-                prisioneiro.foto;
+        document.getElementById("nomeReal").value =
+            prisioneiro.nomeReal;
 
-            document.getElementById("idade").value =
-                prisioneiro.idade;
+        document.getElementById("vulgo").value =
+            prisioneiro.vulgo;
 
-            document.getElementById("altura").value =
-                prisioneiro.altura;
+        document.getElementById("foto").value =
+            prisioneiro.foto;
 
-            document.getElementById("peso").value =
-                prisioneiro.peso;
+        document.getElementById("idade").value =
+            prisioneiro.idade;
 
-            document.getElementById("origem").value =
-                prisioneiro.origem;
+        document.getElementById("altura").value =
+            prisioneiro.altura;
 
-            document.getElementById("cela").value =
-                prisioneiro.cela;
+        document.getElementById("peso").value =
+            prisioneiro.peso;
 
-            document.getElementById("historia").value =
-                prisioneiro.historia;
+        document.getElementById("origem").value =
+            prisioneiro.origem;
 
-            document.getElementById("nivelPericulosidade").value =
-                prisioneiro.nivelPericulosidade;
+        document.getElementById("cela").value =
+            prisioneiro.cela;
 
-            document.getElementById("status").value =
-                prisioneiro.status;
+        document.getElementById("historia").value =
+            prisioneiro.historia;
 
-            document.getElementById("inteligencia").value =
-                prisioneiro.inteligencia;
+        document.getElementById("nivelPericulosidade").value =
+            prisioneiro.nivelPericulosidade;
 
-            document.getElementById("agressividade").value =
-                prisioneiro.agressividade;
+        document.getElementById("status").value =
+            prisioneiro.status;
 
-            document.getElementById("manipulacao").value =
-                prisioneiro.manipulacao;
+        document.getElementById("inteligencia").value =
+            prisioneiro.inteligencia;
 
-            document.getElementById("narcisismo").value =
-                prisioneiro.narcisismo;
+        document.getElementById("agressividade").value =
+            prisioneiro.agressividade;
 
-            document.getElementById("obsessao").value =
-                prisioneiro.obsessao;
+        document.getElementById("manipulacao").value =
+            prisioneiro.manipulacao;
 
-        });
+        document.getElementById("narcisismo").value =
+            prisioneiro.narcisismo;
+
+        document.getElementById("obsessao").value =
+            prisioneiro.obsessao;
+
+    });
 
 }
 
@@ -153,7 +170,10 @@ document
 
                     headers: {
                         "Content-Type":
-                        "application/json"
+                            "application/json",
+
+                        "Authorization":
+                            "Bearer " + token
                     },
 
                     body:
@@ -170,7 +190,10 @@ document
 
                     headers: {
                         "Content-Type":
-                        "application/json"
+                            "application/json",
+
+                        "Authorization":
+                            "Bearer " + token
                     },
 
                     body:

@@ -12,6 +12,47 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+    const usuario =
+        JSON.parse(
+            localStorage.getItem("usuarioLogado")
+        );
+
+    if(usuario){
+
+        document.getElementById("usuarioLogado")
+            .textContent =
+            "USUÁRIO: " +
+            usuario.login.toUpperCase();
+
+        document.getElementById("perfilLogado")
+            .textContent =
+            "PERFIL: " +
+            usuario.perfil;
+
+        if(usuario.perfil === "ADMIN"){
+
+            const btnNovo =
+                document.getElementById(
+                    "btnNovoPrisioneiro"
+                );
+
+            btnNovo.style.display =
+                "block";
+
+            btnNovo.addEventListener(
+                "click",
+                () => {
+
+                    window.location.href =
+                        "cadastro-prisioneiro.html";
+
+                }
+            );
+
+        }
+
+    }
+
     document
         .getElementById("btnSair")
         .addEventListener("click", () => {

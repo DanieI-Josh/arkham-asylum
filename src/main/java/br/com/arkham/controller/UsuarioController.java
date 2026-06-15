@@ -44,38 +44,59 @@ public class UsuarioController {
 
     @PostMapping("/login")
     public LoginResponse login(
-        @RequestBody LoginRequest request) {
+            @RequestBody LoginRequest request) {
+
+        System.out.println("LOGIN RECEBIDO: " + request.getLogin());
+        System.out.println("SENHA RECEBIDA: " + request.getSenha());
 
         Usuario usuarioBanco =
-            service.buscarPorLogin(
-                request.getLogin()
-            );
+                service.buscarPorLogin(
+                        request.getLogin()
+                );
 
         if(usuarioBanco == null){
 
+            System.out.println("USUARIO NÃO ENCONTRADO");
+
             throw new RuntimeException(
-                "Usuário não encontrado"
+                    "Usuário não encontrado"
             );
 
         }
 
+        System.out.println("LOGIN BANCO: " + usuarioBanco.getLogin());
+        System.out.println("SENHA BANCO: " + usuarioBanco.getSenha());
+        System.out.println("PERFIL BANCO: " + usuarioBanco.getPerfil());
+
         if(
-            !usuarioBanco.getSenha()
-                .equals(request.getSenha())
+                !usuarioBanco.getSenha()
+                        .equals(request.getSenha())
         ){
 
+            System.out.println("SENHA INVALIDA");
+
             throw new RuntimeException(
-                "Senha inválida"
+                    "Senha inválida"
             );
 
         }
 
         String token =
-            jwtService.gerarToken(
-                usuarioBanco.getLogin()
-            );
+                jwtService.gerarToken(
+                        usuarioBanco.getLogin()
+                );
 
-        return new LoginResponse(token);
+        System.out.println("LOGIN REALIZADO COM SUCESSO");
+
+        return new LoginResponse(
+
+                token,
+
+                usuarioBanco.getLogin(),
+
+                usuarioBanco.getPerfil().name()
+
+        );
 
     }
 
